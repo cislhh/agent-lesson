@@ -1,0 +1,63 @@
+schema: spec-driven
+
+context: |
+  Product: A Next.js full-stack, scheduling-first team project management platform.
+  Core domain: workspaces, projects, task hierarchy, workflows, participant effort,
+  daily allocations, capacity, Gantt dependencies, explainable scheduling proposals,
+  manual time entries, reporting, activity, and notifications.
+
+  Confirmed technology stack:
+  - Next.js App Router with strict TypeScript.
+  - Prisma as the server-only ORM, Prisma schema as the physical data-model truth,
+    and Prisma Migrate as the database migration workflow.
+  - Zod for environment variables and external input validation at forms,
+    Server Actions, Route Handlers, and other system seams.
+  - Supabase-hosted PostgreSQL with a pooled runtime connection and a separate
+    direct migration connection.
+  - Supabase Auth for identity and sessions; application Membership records remain
+    the source of truth for workspace and project authorization.
+  - shadcn/ui with Tailwind CSS for shared UI primitives and design tokens.
+  - Vercel deployment using Node.js Runtime for every Prisma-backed business entry.
+  - The first release does not use Supabase Storage, Realtime, or Edge Functions,
+    and browsers do not access Supabase business tables directly.
+
+  Governance:
+  - OpenSpec is the single normative source for requirements, design, and change tasks.
+  - Do not use any superpowers skill in this repository.
+  - Use OpenSpec lifecycle skills for proposal, update, apply, sync, and archive.
+  - Prefer Matt Pocock skills for implementation, decisions, domain modeling, debugging,
+    refactoring, and review. Use ask-matt when the correct Matt flow is unclear.
+  - All shell commands follow /Users/azo/.codex/RTK.md and use the rtk prefix.
+
+  Engineering:
+  - Use a modular monolith with thin Next.js app routes and deep business modules.
+  - Default to Server Components and keep Client Components at interaction leaves.
+  - Keep Prisma and database access in server-only modules.
+  - Use Zod for input shape validation, not as a replacement for domain invariants.
+  - Keep shadcn/ui primitives free of task, permission, scheduling, and reporting logic.
+  - Keep one source of truth for contracts, permissions, workflow, allocations, and time.
+  - Production modules never import or fall back to mock or __dev__ data.
+  - Do not add speculative compatibility, pass-through wrappers, universal CRUD layers,
+    query DSLs, low-code systems, or abstractions without real callers.
+  - Enforce validation, authorization, transactions, and concurrency on the server.
+  - Store effort and capacity as integer minutes, planning dates as workspace calendar
+    dates, and audit timestamps as UTC instants.
+
+rules:
+  proposal:
+    - Keep the proposal concise and focused on why and capability scope.
+    - State explicit non-goals and list every new or modified capability.
+    - Do not introduce implementation choices that belong in design.md.
+  specs:
+    - Every requirement must be testable and use SHALL or MUST.
+    - Every requirement must include at least one four-hash WHEN/THEN scenario.
+    - Preserve agreed domain invariants and server-side permission behavior.
+  design:
+    - Explain each significant decision, rationale, and rejected alternative.
+    - Keep business logic out of pages, route handlers, and data-access adapters.
+    - Record performance, security, concurrency, error, and migration trade-offs.
+  tasks:
+    - Use numbered checkbox tasks in dependency order.
+    - Keep each task verifiable and small enough for one focused implementation session.
+    - Prefer vertical product slices over implementing all UI before all server behavior.
+    - Resolve undecided technical choices through the Matt decision-mapping flow before implementation.
