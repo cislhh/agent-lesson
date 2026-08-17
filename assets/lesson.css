@@ -1,0 +1,196 @@
+/* lesson.css — shared stylesheet for the RAG platform teaching workspace.
+   Tufte-inspired: clean serif body, generous margins, print-friendly. */
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #6b7280;
+  --accent: #b45309;        /* warm amber — 中文阅读友好 */
+  --accent-soft: #fef3c7;
+  --rule: #e5e7eb;
+  --bg: #fffdf9;
+  --code-bg: #f5f2ea;
+  --ok: #15803d;
+  --ok-bg: #f0fdf4;
+  --no: #b91c1c;
+  --no-bg: #fef2f2;
+  --serif: "Georgia", "Songti SC", "STSong", "Noto Serif SC", serif;
+  --sans: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --mono: "SF Mono", "Menlo", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--serif);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout: Tufte-ish single column with roomy margins */
+.container {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.75rem 6rem;
+}
+
+header.lesson-head {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.lesson-kicker {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+
+h1 {
+  font-size: 1.9rem;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+  font-weight: 700;
+}
+
+.lesson-sub {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-family: var(--sans);
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin: 2.75rem 0 0.9rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--rule);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.9rem 0 0.6rem;
+  font-weight: 700;
+}
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { border-bottom-color: var(--accent); }
+
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+li { margin-bottom: 0.35rem; }
+
+strong { font-weight: 700; }
+
+code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--code-bg);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+blockquote {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1.1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 6px 6px 0;
+  font-style: normal;
+}
+blockquote p { margin: 0; }
+
+/* Callout boxes */
+.note {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1.1rem;
+  border-radius: 6px;
+  font-size: 0.93rem;
+}
+.note p { margin: 0; }
+.note.ok   { background: var(--ok-bg); border-left: 3px solid var(--ok); }
+.note.no   { background: var(--no-bg); border-left: 3px solid var(--no); }
+.note.info { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+
+/* Quiz */
+.quiz { margin: 1.5rem 0; }
+.quiz-question { font-weight: 700; margin-bottom: 0.5rem; }
+.quiz-options { list-style: none; padding: 0; margin: 0 0 0.75rem; }
+.quiz-options li {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.55rem 0.9rem;
+  margin-bottom: 0.45rem;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+.quiz-options li:hover { border-color: var(--accent); }
+.quiz-options li.correct { background: var(--ok-bg); border-color: var(--ok); }
+.quiz-options li.wrong { background: var(--no-bg); border-color: var(--no); }
+.quiz-feedback { display: none; font-size: 0.88rem; margin: 0.25rem 0 0.9rem; padding-left: 0.2rem; font-family: var(--sans); }
+.quiz-feedback.show { display: block; }
+.quiz-feedback .why { color: var(--muted); font-size: 0.85rem; }
+
+/* Diagram (simple flexbox pipeline) */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1.25rem 0;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+}
+.pipeline .node {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  font-weight: 600;
+}
+.pipeline .arrow { color: var(--muted); font-weight: 700; }
+
+/* Table */
+table { border-collapse: collapse; width: 100%; margin: 1.1rem 0; font-size: 0.9rem; font-family: var(--sans); }
+th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 700; border-bottom: 2px solid var(--rule); }
+
+/* Footer */
+footer.lesson-foot {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--sans);
+}
+
+/* Print */
+@media print {
+  html { font-size: 12pt; }
+  body { background: #fff; }
+  .container { max-width: none; padding: 0; }
+  .quiz-options li { cursor: default; }
+  a { color: var(--ink); border-bottom: 1px dotted var(--muted); }
+}

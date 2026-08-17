@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0001 · 部署三概念：VPS / ICP 备案 / 域名解析</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="container">
+
+<header class="lesson-head">
+  <p class="lesson-kicker">M0 地基 · 第 1 周 · 任务 1.1 · 概念课</p>
+  <h1>部署三概念：VPS / ICP 备案 / 域名解析</h1>
+  <p class="lesson-sub">约 1.5h · 只学概念，不买服务器（部署已后置到第 20 周，见 <a href="../PLAN.md">PLAN.md</a> 决策 9）</p>
+</header>
+
+<h2>为什么学这个</h2>
+<p>你的项目最终要上线（MISSION：26 周 v1.0 可交付）。但 <strong>部署操作已后置</strong>——M0–M4 纯本地开发，第 20 周才买服务器。为什么现在就要懂概念？因为三个理由：</p>
+<ul>
+  <li><strong>决策靠它</strong>：PLAN 决策 9（部署地点从香港改国内）就是基于"备案"这个概念的判断，不懂概念就不知道为什么这么改。</li>
+  <li><strong>面试必问</strong>：向别人讲这个项目时，"为什么国内服务器必须备案而香港不用"是最先被问到的问题。</li>
+  <li><strong>它们是你项目的最终形态</strong>：一个真实产品 = 域名 + DNS + 服务器 + 备案，四件事一起运转。</li>
+</ul>
+
+<h2>概念 1：VPS —— 网站的家</h2>
+<p>VPS（Virtual Private Server，虚拟专用服务器）是一台<strong>从物理服务器上切出来的、7×24 小时开机、有固定公网 IP</strong> 的虚拟电脑。为什么网站需要它，而不是你的 MacBook？</p>
+<ul>
+  <li><strong>7×24 在线</strong>：别人凌晨三点访问你的知识库，你的电脑可能关机了。</li>
+  <li><strong>固定公网 IP</strong>：域名解析需要一个稳定的"地址"。家里宽带的 IP 会变，而且大多数家庭没有公网 IP。</li>
+  <li><strong>机房环境</strong>：电力、散热、带宽都是服务商保证的。</li>
+</ul>
+<p>国内主流：阿里云 / 腾讯云的<strong>轻量应用服务器</strong>（2C4G 约 ¥60–100/月）。本周只<em>看价格</em>，<strong>别下单</strong>。</p>
+
+<h2>概念 2：ICP 备案 —— 国内上线的门票</h2>
+<p>ICP 备案 = 向工信部（通过接入商，如阿里云）登记你的网站是谁办的、办来干什么。法律依据是《非经营性互联网信息服务备案管理办法》，阿里云官方原文：</p>
+<blockquote>在中华人民共和国境内提供非经营性互联网信息服务，应当办理备案。未经备案……将予以<strong>罚款和关闭</strong>。</blockquote>
+<p>为什么香港/海外不用？因为备案是<strong>中国法律</strong>要求，管的是"服务器放在中国境内"的场景。服务器在香港，就不在境内，不适用。</p>
+<p>要点（本周记住即可）：</p>
+<ul>
+  <li>个人备案：身份证 + 手机号 + 已实名认证的域名</li>
+  <li>时长：全程约 7–20 个工作日（阿里云初审 + 管局审核）</li>
+  <li>备案期间网站不能正式提供访问（这也是部署后置的原因之一）</li>
+</ul>
+
+<h2>概念 3：域名 / DNS / 服务器 —— 三者的关系</h2>
+<p>一句话：<strong>域名是人名，DNS 是通讯录，服务器是住址</strong>。浏览器输入网址到看到网页，走的是这条路：</p>
+
+<div class="pipeline">
+  <span class="node">输入域名</span><span class="arrow">→</span>
+  <span class="node">DNS 解析</span><span class="arrow">→</span>
+  <span class="node">找到服务器 IP</span><span class="arrow">→</span>
+  <span class="node">服务器响应</span><span class="arrow">→</span>
+  <span class="node">浏览器渲染</span>
+</div>
+
+<p>最核心的一条记录叫 <strong>A 记录（A record）</strong>：把域名（如 <code>kb.yourdomain.com</code>）指向一个 IPv4 地址。还有 TTL（生存时间）——控制记录更新多久到达用户。DNS 权威资料：<a href="https://developers.cloudflare.com/dns/">Cloudflare DNS 文档</a>。</p>
+
+<h2>概念 4：为什么备案要"域名实名 + 关闭 WHOIS 隐私"</h2>
+<p>备案的实质是"<strong>谁办的、跟谁核实</strong>"。管局要确认：备案主体（你）和域名注册人（你）是<strong>同一个人</strong>。</p>
+<ul>
+  <li><strong>域名实名</strong>：注册域名时就要提交身份信息，证明域名是你的。</li>
+  <li><strong>关闭 WHOIS 隐私</strong>：WHOIS 是"查域名主人"的公开数据库；隐私保护会隐藏注册人信息，管局就没法核实了，所以备案期间必须关掉。</li>
+</ul>
+
+<h2>概念 5：国内访问 GitHub / Docker Hub 为什么要镜像加速</h2>
+<p>跨境访问慢/不稳（不是"违法"，是网络现实）。<strong>镜像（mirror）</strong> = 把 GitHub / Docker Hub 的内容同步一份放到国内服务器，你从国内镜像下载。第 20 周学配置（npm / Docker / GitHub 三类镜像），本周只要求知道"有这回事"。</p>
+
+<h2>自测小测（点击选项，立即看对错）</h2>
+<p>先闭卷做，再点开看解释——<strong>回忆比重读记得牢</strong>。</p>
+
+<div class="quiz" data-correct="0">
+  <p class="quiz-question">1. 网站为什么需要"7×24 在线 + 固定公网 IP"的服务器？</p>
+  <ul class="quiz-options">
+    <li>别人随时能访问你，地址不变才能被找到</li>
+    <li>服务器越贵性能越强，应用跑得就越快</li>
+    <li>电脑关机数据就丢失了，必须定期做备份</li>
+    <li>服务器要放在机房，离主干网络越近越好</li>
+  </ul>
+  <p class="quiz-feedback"><span class="why">核心是"可被找到 + 随时在线"。贵的、备份的、机房的都是次要因素。</span></p>
+</div>
+
+<div class="quiz" data-correct="0">
+  <p class="quiz-question">2. 为什么服务器放国内必须备案，放香港不用？</p>
+  <ul class="quiz-options">
+    <li>国内法律要求，未备案网站会被罚款并关闭</li>
+    <li>香港服务器更便宜，所以不需要额外办手续</li>
+    <li>备案是云厂商的促销活动，不做就不能购买</li>
+    <li>国内带宽有限，备案才能保证访问不卡顿</li>
+  </ul>
+  <p class="quiz-feedback"><span class="why">备案是《非经营性互联网信息服务备案管理办法》的要求，管的是"境内提供服务"。</span></p>
+</div>
+
+<div class="quiz" data-correct="0">
+  <p class="quiz-question">3. 输入网址到打开网页，正确的顺序是？</p>
+  <ul class="quiz-options">
+    <li>域名 → DNS 解析 → 服务器 IP → 服务器响应</li>
+    <li>服务器 IP → DNS 解析 → 域名 → 浏览器响应</li>
+    <li>域名 → 服务器 IP → DNS 解析 → 浏览器响应</li>
+    <li>服务器 IP → 域名 → DNS 解析 → 服务器响应</li>
+  </ul>
+  <p class="quiz-feedback"><span class="why">先有域名，DNS 把它翻译成 IP，浏览器用 IP 找到服务器拿响应。</span></p>
+</div>
+
+<div class="quiz" data-correct="0">
+  <p class="quiz-question">4. 备案时为什么要求"域名实名 + 关闭 WHOIS 隐私"？</p>
+  <ul class="quiz-options">
+    <li>监管部门要核实域名归属与备案主体一致</li>
+    <li>防止黑客通过隐私保护窃取你的网站内容</li>
+    <li>关闭隐私能提高域名解析速度和稳定性</li>
+    <li>实名认证的域名在交易时可以卖更高的价</li>
+  </ul>
+  <p class="quiz-feedback"><span class="why">备案本质是"核实谁办的"；WHOIS 隐私会隐藏注册人，管局无法核实。</span></p>
+</div>
+
+<div class="quiz" data-correct="0">
+  <p class="quiz-question">5. 国内服务器访问 GitHub / Docker Hub 为什么要镜像加速？</p>
+  <ul class="quiz-options">
+    <li>跨境访问慢或受限，镜像在国内有缓存副本</li>
+    <li>镜像加速可以免费升级服务器的 CPU 和内存</li>
+    <li>GitHub 官方要求国内用户必须走镜像站点</li>
+    <li>加速之后代码就不会被审查，可以放心使用</li>
+  </ul>
+  <p class="quiz-feedback"><span class="why">镜像 = 国内缓存副本，绕开跨境网络瓶颈；不改变内容，只是更快。</span></p>
+</div>
+
+<h2>产出：写进你的笔记</h2>
+<p>按 week-01.md 任务 1.1 的验收要求，把笔记写进 <code>docs/learning/deploy-concepts.md</code>（回答 5 个问题：VPS 是什么 / 备案是什么为什么 / 域名-DNS-服务器关系 / 实名+WHOIS / 镜像加速）。写完能<strong>向朋友讲清楚"为什么国内要备案而香港不用"</strong>，并画出输入网址的完整路径。</p>
+
+<h2>推荐的必读来源</h2>
+<p>本周主来源（挑一个读，权威且短）：</p>
+<ul>
+  <li><a href="https://developers.cloudflare.com/dns/">Cloudflare DNS 文档</a> — 看 "How DNS works"，把 DNS 三件套讲透了。</li>
+  <li><a href="https://help.aliyun.com/zh/icp-filing/">阿里云备案官方帮助</a> — 看"什么是备案"和"备案流程"，备案问题以此为准。</li>
+</ul>
+<p>完整资源清单：<a href="../RESOURCES.md">RESOURCES.md</a>。术语速查：<a href="../reference/deploy-concepts.html">部署概念速查表</a>。</p>
+
+<div class="note info">
+  <p><strong>有任何不懂的，问你的老师（我）。</strong> 概念讲不清、想换个比喻、想知道"那备案具体要等几天"……直接问，这是学习的一部分。</p>
+</div>
+
+<footer class="lesson-foot">
+  <p>课程：<a href="../lesson/01-m0-foundation/week-01.md">week-01.md</a> · 任务 1.1 · 下一课：任务 1.2 NestJS 核心概念 · <a href="../MISSION.md">Mission</a></p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.quiz').forEach(function (quiz) {
+  var correctIndex = parseInt(quiz.dataset.correct, 10);
+  var options = quiz.querySelectorAll('.quiz-options li');
+  var feedback = quiz.querySelector('.quiz-feedback');
+  options.forEach(function (opt, i) {
+    opt.addEventListener('click', function () {
+      options.forEach(function (o) { o.classList.remove('correct', 'wrong'); });
+      opt.classList.add(i === correctIndex ? 'correct' : 'wrong');
+      feedback.classList.add('show');
+    });
+  });
+});
+</script>
+</body>
+</html>

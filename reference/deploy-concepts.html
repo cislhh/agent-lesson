@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>部署概念速查表 · VPS / 备案 / DNS</title>
+<link rel="stylesheet" href="../assets/lesson.css">
+</head>
+<body>
+<div class="container">
+
+<header class="lesson-head">
+  <p class="lesson-kicker">Reference · 速查表 · 可打印</p>
+  <h1>部署概念速查表</h1>
+  <p class="lesson-sub">对应 <a href="../lessons/0001-deploy-concepts.html">课 0001</a> · 术语与要点压缩版，复习时用</p>
+</header>
+
+<h2>术语表</h2>
+
+<table>
+  <thead>
+    <tr><th>术语</th><th>是什么（一句话）</th><th>记住</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>VPS</strong><br>虚拟专用服务器</td>
+      <td>从物理机切出的虚拟电脑：7×24 开机、固定公网 IP、机房环境</td>
+      <td>网站的"家"；2C4G ≈ ¥60–100/月（阿里/腾讯轻量）</td>
+    </tr>
+    <tr>
+      <td><strong>ICP 备案</strong></td>
+      <td>向工信部登记"网站谁办的、干什么"；依据《非经营性互联网信息服务备案管理办法》</td>
+      <td>境内必须，未备案 = 罚款 + 关闭；香港/海外不用；约 7–20 工作日</td>
+    </tr>
+    <tr>
+      <td><strong>域名</strong></td>
+      <td>人好记的名字，如 kb.yourdomain.com</td>
+      <td>要实名认证（注册时）</td>
+    </tr>
+    <tr>
+      <td><strong>DNS</strong></td>
+      <td>域名 ↔ IP 的"通讯录"解析服务</td>
+      <td>Cloudflare DNS 是权威资料</td>
+    </tr>
+    <tr>
+      <td><strong>A 记录</strong></td>
+      <td>域名 → IPv4 地址的映射</td>
+      <td>最常用的一条记录；还有 AAAA（IPv6）、CNAME（别名）</td>
+    </tr>
+    <tr>
+      <td><strong>TTL</strong></td>
+      <td>DNS 记录"保质期"，控制更新多久到达用户</td>
+      <td>改记录后想快速生效，可临时调小 TTL</td>
+    </tr>
+    <tr>
+      <td><strong>WHOIS</strong></td>
+      <td>公开的"查域名主人"数据库</td>
+      <td>备案期间要关闭隐私保护，否则管局无法核实</td>
+    </tr>
+    <tr>
+      <td><strong>镜像加速</strong></td>
+      <td>GitHub / Docker Hub 内容的国内缓存副本</td>
+      <td>绕跨境网络瓶颈；第 20 周学配置</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>关键路径：输入网址 → 看到网页</h2>
+<div class="pipeline">
+  <span class="node">输入域名</span><span class="arrow">→</span>
+  <span class="node">DNS 解析</span><span class="arrow">→</span>
+  <span class="node">找到服务器 IP</span><span class="arrow">→</span>
+  <span class="node">服务器响应</span><span class="arrow">→</span>
+  <span class="node">浏览器渲染</span>
+</div>
+
+<h2>最容易记混的三对</h2>
+<table>
+  <thead>
+    <tr><th>一对</th><th>区别</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>域名注册商 vs DNS 服务商</td>
+      <td>注册商卖给你域名（如 Namesilo/阿里云）；DNS 解析可在另一家（如 Cloudflare）。两件事，可分开</td>
+    </tr>
+    <tr>
+      <td>国内 vs 香港服务器</td>
+      <td>国内：需要备案、访问快、国内 API 直连；香港：免备案、但跨境访问/支付不便</td>
+    </tr>
+    <tr>
+      <td>VPS vs 家里电脑</td>
+      <td>VPS：7×24、固定公网 IP、机房；家里：会关机、IP 会变、多数无公网 IP</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>本周纪律</h2>
+<ul>
+  <li><strong>别买服务器</strong>（第 20 周才买，见 PLAN 决策 9）</li>
+  <li>备案知识以云厂商官方文档为准（<a href="https://help.aliyun.com/zh/icp-filing/">阿里云备案</a>），"代办备案"广告别信</li>
+  <li>部署实操手册在 <a href="../lesson/08-deployment-guide.md">lesson/08-deployment-guide.md</a>（第 20 周用）</li>
+</ul>
+
+<footer class="lesson-foot">
+  <p>生成于 2026-08 · 术语如理解加深会更新 · 有疑问问老师</p>
+</footer>
+
+</div>
+</body>
+</html>
